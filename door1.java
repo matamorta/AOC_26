@@ -16,6 +16,13 @@ public class Main {
         }
       }
       
+    int answer1 = getTopThree_Multiplied(counted);
+
+    System.out.println("answer: " + answer1);
+
+  }
+
+  public static int getTopThree_Multiplied(Map<Integer, Integer> counted){
     Integer st = 0; 
     Integer st_key = 0;
     Integer nd = 0;
@@ -25,34 +32,32 @@ public class Main {
 
     Integer value;
 
-      for (Integer k : counted.keySet()) {
-        value = counted.get(k);
-        if(value > st){
-          rd = nd;          //müssen abrutschen wenn ersetzt
-          rd_key = nd_key;  //
-          nd = st;          //
-          nd_key = st_key;  //
+    for (Integer k : counted.keySet()) {
+      value = counted.get(k);
+      if(value > st){
+        rd = nd;          //müssen abrutschen wenn ersetzt
+        rd_key = nd_key;  //
+        nd = st;          //
+        nd_key = st_key;  //
 
-          st = value;
-          st_key = k;
-        } else if(value > nd){
-          rd = nd;          //
-          rd_key = nd_key;  //
+        st = value;
+        st_key = k;
+      } else if(value > nd){
+        rd = nd;          //
+        rd_key = nd_key;  //
 
-          nd = value;
-          nd_key = k;
-        } else if(value > rd){
-          rd = value;
-          rd_key = k;
-        } 
-      }
+        nd = value;
+        nd_key = k;
+      } else if(value > rd){
+        rd = value;
+        rd_key = k;
+      } 
+    }
 
-    int answer1 = st_key * nd_key * rd_key;
-
-    System.out.println("first: " + st_key + " mit: " + st + 
+  System.out.println("first: " + st_key + " mit: " + st + 
       "\nsencond: " + nd_key + " mit: " + nd + 
-      "\nthird: " + rd_key + " mit: " + rd + 
-      "\nanswer: " + answer1);
+      "\nthird: " + rd_key + " mit: " + rd);
 
+    return st_key * nd_key * rd_key;
   }
 }
