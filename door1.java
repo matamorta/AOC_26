@@ -39,8 +39,12 @@ public class Main {
         } 
       }
 
+    int answer1 = st_key * nd_key * rd_key; //41475974
+
     System.out.println("first: " + st_key + " mit: " + st + 
       "\nsencond: " + nd_key + " mit: " + nd + 
-      "\nthird: " + rd_key + " mit: " + rd);
+      "\nthird: " + rd_key + " mit: " + rd + 
+      "\nanswer: " + answer1);
     }
+
 }
