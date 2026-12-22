@@ -17,12 +17,14 @@ public class Main {
       }
       
     int answer1 = getTopThree_Multiplied(counted);
+    int answer2 = getLastThree_Multiplied(counted);
 
-    System.out.println("answer: " + answer1);
+    System.out.println("answer1 : " + answer1 +
+                      "\nanswer2 : " + answer2);
 
   }
 
-  public static int getTopThree_Multiplied(Map<Integer, Integer> counted){
+  public static int getTopThree_Multiplied(Map<Integer, Integer> counted){  // Answer1
     Integer st = 0; 
     Integer st_key = 0;
     Integer nd = 0;
@@ -57,6 +59,47 @@ public class Main {
   System.out.println("first: " + st_key + " mit: " + st + 
       "\nsencond: " + nd_key + " mit: " + nd + 
       "\nthird: " + rd_key + " mit: " + rd);
+
+    return st_key * nd_key * rd_key;
+  }
+
+  public static int getLastThree_Multiplied(Map<Integer, Integer> counted){ // Answer2
+
+    int max = counted.size();
+    Integer st = max; 
+    Integer st_key = 0;
+    Integer nd = max;
+    Integer nd_key = 0;
+    Integer rd = max;
+    Integer rd_key = 0;
+
+    Integer value;
+
+    for (Integer k : counted.keySet()) {
+      value = counted.get(k);
+      if(value < st){
+        rd = nd;          //müssen abrutschen wenn ersetzt
+        rd_key = nd_key;  //
+        nd = st;          //
+        nd_key = st_key;  //
+
+        st = value;
+        st_key = k;
+      } else if(value < nd){
+        rd = nd;          //
+        rd_key = nd_key;  //
+
+        nd = value;
+        nd_key = k;
+      } else if(value < rd){
+        rd = value;
+        rd_key = k;
+      } 
+    }
+
+  System.out.println("last: " + st_key + " mit: " + st + 
+      "\nsencond last: " + nd_key + " mit: " + nd + 
+      "\nthird last: " + rd_key + " mit: " + rd);
 
     return st_key * nd_key * rd_key;
   }
